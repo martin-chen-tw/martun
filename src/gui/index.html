@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Martun Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand"><span aria-hidden="true" class="brand-mark">{ }</span> Martun</div>
+    <div class="project-actions" role="group" aria-label="Project actions">
+      <button id="create" type="button">Create New Project</button>
+      <button id="open" type="button">Open Project</button>
+      <button id="host" type="button" class="accent" disabled>Host Website</button>
+    </div>
+  </header>
+  <main class="workbench">
+    <section class="workspace" aria-label="Project workspace">
+      <aside class="explorer" aria-label="Project files">
+        <h2 class="pane-label">Explorer</h2>
+        <div id="files-title" class="folder-label">No project open</div>
+        <div id="files" class="tree"></div>
+      </aside>
+      <section class="editor-pane" aria-label="Editor">
+        <div class="tab-bar">
+          <div class="editor-tab" id="editor-tab"><span id="file-name">Editor</span></div>
+          <kbd id="save-shortcut" title="Save file" hidden>Ctrl+S</kbd>
+        </div>
+        <div class="editor-body">
+          <div id="file-path" class="file-path" hidden></div>
+          <pre id="line-numbers" aria-hidden="true"></pre>
+          <textarea id="editor" aria-label="File contents" spellcheck="false" wrap="off" disabled></textarea>
+          <div id="editor-empty" class="editor-empty">
+            <span class="empty-file-icon" aria-hidden="true"></span>
+            <strong>No file open</strong>
+            <p>Select a file in Explorer to edit it.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+    <section class="chat" aria-label="Codex chat">
+      <div class="chat-header">
+        <h2 class="chat-title"><span class="chat-mark" aria-hidden="true"></span> Codex</h2>
+        <div class="chat-header-actions">
+          <button id="codex-login" class="quiet" type="button" hidden>Sign in</button>
+          <button id="codex-reconnect" class="quiet" type="button" hidden>Reconnect</button>
+          <button id="new-thread" class="quiet new-thread" type="button" disabled>New thread</button>
+        </div>
+      </div>
+      <div class="chat-context">
+        <div class="project-location"><span class="folder-icon" aria-hidden="true"></span><span id="codex-root">No project open</span></div>
+        <select id="threads" aria-label="Project conversations" disabled><option value="">New conversation</option></select>
+      </div>
+      <div id="messages" role="log" aria-label="Conversation">
+        <p class="chat-empty">Open a PHP project to start a Codex conversation.</p>
+      </div>
+      <form id="composer" class="composer" aria-label="Compose a message">
+        <textarea id="prompt" aria-label="Message" placeholder="Ask Codex about this project…" rows="3" disabled></textarea>
+        <div class="compose-actions">
+          <div class="composer-options">
+            <select id="codex-model" aria-label="Codex model" disabled><option value="">Default model</option></select>
+            <label><input id="attach" type="checkbox" disabled> Include current file</label>
+          </div>
+          <button id="interrupt" class="stop" type="button" hidden>Stop</button>
+          <button id="send" class="accent" type="submit" disabled>Send</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <footer class="status-bar">
+    <span class="status-dot" aria-hidden="true"></span>
+    <span id="status" role="status">Create or open a PHP project to begin.</span>
+    <span id="file-format" hidden>UTF-8</span>
+  </footer>
+
+  <dialog id="project-dialog">
+    <form method="dialog">
+      <h2>Create New Project</h2>
+      <label>Project folder name <input id="project-name" type="text" required autofocus></label>
+      <div class="dialog-actions"><button value="cancel" formnovalidate>Cancel</button><button value="create" class="accent">Create</button></div>
+    </form>
+  </dialog>
+  <dialog id="unsaved-dialog">
+    <form method="dialog">
+      <h2 id="unsaved-name">Unsaved file</h2>
+      <div class="dialog-actions"><button value="cancel">Cancel</button><button value="discard">Discard</button><button value="save" class="accent">Save</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>

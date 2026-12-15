@@ -1,0 +1,20 @@
+{
+  "name": "martun-studio",
+  "version": "1.0.0",
+  "private": true,
+  "productName": "Martun Studio",
+  "type": "commonjs",
+  "packageManager": "pnpm@12.29.0",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "compile": "tsc -p src/electron/tsconfig.json && tsc -p src/gui/tsconfig.json",
+    "build": "node scripts/build.mts",
+    "start": "node scripts/launch.mts"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "typescript": "5.9.3"
+  }
+}
